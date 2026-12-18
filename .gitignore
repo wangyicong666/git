@@ -1,0 +1,5 @@
+company-library/
+.env
+*.db*
+__pycache__/
+web-demo/data/

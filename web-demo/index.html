@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>图文工作台 · 内容生产</title>
+    <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./workspace.css" /></head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-wash" aria-hidden="true"></div>
+
+    <nav id="deskNav"></nav>
+    <section id="desk"></section>
+    <div id="writer" hidden>
+    <header class="topbar">
+      <div class="brand-block">
+        <p class="brand">文案生产</p>
+        <p class="brand-sub">小红书 / 抖音</p>
+      </div>
+      <div class="top-metrics" id="topMetrics">
+        <div class="metric">
+          <span class="metric-label">合计 Token</span>
+          <strong id="totalTokens">0</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">合计耗时</span>
+          <strong id="totalDuration">0.0s</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">项目</span>
+          <strong id="projectLabel">未创建</strong>
+        </div>
+        <div class="metric metric-api">
+          <span class="metric-label">模型接口</span>
+          <strong id="apiStatus" class="api-status is-checking">检测中…</strong>
+        </div>
+      </div>
+      <div class="top-actions"><details class="more"><summary class="btn">项目工具 ▾</summary><div>
+        <button type="button" class="btn ghost" id="btnAuth" title="账号">未登录</button>
+        <button type="button" class="btn ghost" id="btnTimeline">时间线</button>
+        <button type="button" class="btn ghost" id="btnProjects">最近项目</button>
+        <button type="button" class="btn ghost" id="btnExportProject">导出项目</button>
+        <label class="btn ghost file-btn" for="importFile">导入项目</label>
+        <input type="file" id="importFile" accept="application/json,.json" hidden />
+        </div></details><button type="button" class="btn primary" id="btnReset">新建项目</button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <aside class="rail" aria-label="生产节点">
+        <ol class="steps" id="stepList"></ol>
+        <p class="rail-note">点击已完成节点查看内容、耗时和 Token，不影响当前进度。</p>
+        <div class="rail-tips">
+          <p class="rail-tips-title">完善提示</p>
+          <ul>
+            <li>每步三选一后才能继续</li>
+            <li>标题建议约 12–30 字</li>
+            <li>命中风险词会黄标提醒</li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="stage" id="stage">
+        <!-- filled by app.js -->
+      </section>
+    </main>
+
+    </div>
+    <dialog class="modal" id="projectModal">
+      <form method="dialog" class="modal-card modal-card-wide">
+        <h2>最近项目</h2>
+        <p class="modal-hint">展示每个项目的生产日期；可打开或删除。</p>
+        <ul id="projectList" class="project-list"></ul>
+        <menu>
+          <button value="cancel" class="btn ghost">关闭</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="confirmModal">
+      <form method="dialog" class="modal-card">
+        <h2 id="confirmTitle">确认回滚？</h2>
+        <p id="confirmBody">回滚后，该节点之后的内容将作废。</p>
+        <menu>
+          <button value="cancel" class="btn ghost">取消</button>
+          <button value="ok" class="btn primary" id="confirmOk">确认回滚</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="timelineModal">
+      <form method="dialog" class="modal-card modal-card-wide">
+        <h2>操作时间线</h2>
+        <p class="modal-hint">本项目的生成、选择、确认、回滚记录。</p>
+        <ol id="timelineList" class="timeline-list"></ol>
+        <menu>
+          <button value="cancel" class="btn ghost">关闭</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="authModal">
+      <div class="modal-card">
+        <h2 id="authTitle">登录账号</h2>
+        <p class="modal-hint">登录后项目会同步到本机云端库，换浏览器也能找回。</p>
+        <form id="authForm" class="auth-form">
+          <div class="field">
+            <label for="authUsername">用户名</label>
+            <input id="authUsername" name="username" autocomplete="username" required minlength="3" placeholder="字母数字下划线" />
+          </div>
+          <div class="field">
+            <label for="authPassword">密码</label>
+            <input id="authPassword" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="至少 6 位" />
+          </div>
+          <p id="authError" class="auth-error" hidden></p>
+          <div class="actions">
+            <button type="submit" class="btn primary" id="authSubmit">登录</button>
+            <button type="button" class="btn ghost" id="authSwitch">没有账号？去注册</button>
+            <button type="button" class="btn ghost" id="authLogout" hidden>退出登录</button>
+            <button type="button" class="btn ghost" id="authClose">关闭</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <script src="./compliance.js"></script>
+    <script src="./app.js"></script>
+  <script src="./workspace.js"></script></body>
+</html>
